@@ -13,3 +13,29 @@ describe('GET /tareas', () => {
         expect(response.body[0]).toHaveProperty('completada');
     });
 });
+
+describe('POST /tareas', () => {
+
+    it('Debe crear una tarea correctamente', async () => {
+        const respuesta = await request(app)
+            .post('/tareas')
+            .send({
+                titulo: 'Estudiar Jest',
+                descripcion: 'Practicar pruebas unitarias'
+            });
+
+        expect(respuesta.status).toBe(201);
+        expect(respuesta.body.titulo).toBe('Estudiar Jest');
+    });
+
+    it('Debe rechazar una tarea incompleta', async () => {
+        const respuesta = await request(app)
+            .post('/tareas')
+            .send({
+                titulo: 'Estudiar Jest'
+            });
+
+        expect(respuesta.status).toBe(400);
+    });
+
+});
